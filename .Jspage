@@ -1,0 +1,35 @@
+// Enrollment Form Validation Script
+document.getElementById("enrollForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const course = document.getElementById("course").value;
+  const message = document.getElementById("message");
+
+  // Basic validation logic
+  if (name === "" || email === "" || course === "") {
+    message.style.color = "red";
+    message.textContent = "⚠️ Please fill in all fields before submitting.";
+    return;
+  }
+
+  if (!validateEmail(email)) {
+    message.style.color = "red";
+    message.textContent = "⚠️ Please enter a valid email address.";
+    return;
+  }
+
+  // Success message
+  message.style.color = "green";
+  message.textContent = `✅ Thank you, ${name}! You have successfully enrolled in ${course}.`;
+
+  // Clear form fields
+  document.getElementById("enrollForm").reset();
+});
+
+// Email validation helper
+function validateEmail(email) {
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return regex.test(email);
+}
